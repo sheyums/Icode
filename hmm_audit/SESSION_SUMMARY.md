@@ -13,6 +13,11 @@ current make_si.py / build_v8.py / v8_rewrites.py), scratchpad/summary/ (report 
 everything committed here, and the docx files Sheyum downloaded (latest Methods V8 and SI, 2026-11-09).
 To rebuild docs: ask Sheyum to re-upload his latest Methods V8 / SI docx and edit those directly, or rebuild
 the pipeline. Raw data must be re-uploaded for any new analysis.
+2026-12-01 update: Sheyum re-uploaded both docs; saved as hmm_audit/docs_in/Methods_V8_upload_2026-12-01.docx and
+SI_upload_2026-12-01.docx. Checked: both saved 2026-11-09 ~23:45 UTC and contain every 11-09 change (Eqs 1-16, routing
+deviations dropped, Fig S6 routing, S12-S16, Sh^mns, death rule, R23E10/R60D05). These ARE the latest versions; edit them.
+Not yet in the docs (analysed after 11-09): PRESPEC 29 Amendment A (Methods still says hidden test-retest "not reported"),
+PRESPEC 30 long bouts, the deprivation post hoc subset.
 New working practice: work directly in /home/user/Icode/hmm_audit (repo) and commit often; scratchpad is not durable.
 
 ## Who / how
