@@ -1,0 +1,345 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Measured Sleep–Wake Cycle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Public+Sans:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one reading column of findings; each finding = claim sentence, figure plate, two short readings, a small reference tag. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#18202b; --muted:#566273; --rule:#d9dee6;
+  --accent:#1f4e79; --accent-soft:#e3ebf4; --caution:#8a5a00; --caution-soft:#fbf1dc;
+  --display:"Literata",Georgia,"Times New Roman",serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f141b; --surface:#171e28; --ink:#e6ebf2; --muted:#9aa7b8; --rule:#2a3442;
+  --accent:#8fb6e0; --accent-soft:#1c2a3b; --caution:#e2b65c; --caution-soft:#2b2414; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0f141b; --surface:#171e28; --ink:#e6ebf2; --muted:#9aa7b8; --rule:#2a3442;
+  --accent:#8fb6e0; --accent-soft:#1c2a3b; --caution:#e2b65c; --caution-soft:#2b2414; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+header{display:grid;gap:12px;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:650;font-size:22px;line-height:1.3;margin:0;text-wrap:balance}
+h3{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+p{margin:0}
+.lede{font-size:18px;color:var(--ink)}
+.cycle{font-family:var(--mono);font-size:14px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:4px;white-space:nowrap}
+.part{display:grid;gap:28px}
+.part-head{display:grid;gap:6px;border-top:2px solid var(--ink);padding-top:14px}
+.finding{display:grid;gap:16px;padding-bottom:32px;border-bottom:1px solid var(--rule)}
+.finding:last-child{border-bottom:0}
+.claim{max-width:68ch}
+.plate{background:#ffffff;border:1px solid var(--rule);border-radius:6px;padding:10px;overflow-x:auto}
+.plate img{display:block;width:100%;height:auto;min-width:560px}
+.readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.readings>div{display:grid;gap:6px;align-content:start;min-width:0}
+.readings p{color:var(--ink);font-size:15px}
+.tag{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.note{background:var(--caution-soft);border-left:3px solid var(--caution);padding:12px 14px;border-radius:0 6px 6px 0;font-size:15px;max-width:72ch}
+.note strong{color:var(--caution)}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:8px;max-width:72ch}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+td.mono{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+em.gene{font-style:italic}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Drosophila sleep–wake dynamics · findings as of 2 Nov 2026 · analysis frozen · Methods V8 and Supplementary Information draft prepared</div>
+  <h1>The sleep–wake cycle, measured</h1>
+  <p class="lede">Splitting wake into quiet and active minutes reveals that flies move around a loop, <span class="cycle">active → quiet → sleep → active</span>, more often in that direction than in reverse. That one observation lets us treat sleep with the tools of non-equilibrium physics: a current around the loop, the entropy it produces, and an energy landscape. Below, each finding is one sentence, one figure, and what it means.</p>
+</header>
+
+<section class="part">
+  <div class="part-head"><div class="eyebrow">The story</div><h2>Broken detailed balance in three acts</h2></div>
+  <p class="lede">Sleep–wake transitions run a directed cycle that breaks detailed balance. The clock shapes it but does not create it, and how much a fly sleeps sets neither its direction nor its strength. The observed chain carries every act; the hidden Markov model is brought in where a result could be a scoring artefact, and otherwise lives in the supplement.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Act</th><th>Question</th><th>What the data say</th><th>Hidden model, in the main text</th></tr></thead>
+    <tbody>
+      <tr><td>0. Setup</td><td>What is measured?</td><td>Quiet, active and sleep minutes; the observed chain; cycle flux, affinity, entropy production.</td><td>Hidden states turn out to be the observed states, which licenses the observed chain.</td></tr>
+      <tr><td>1. Wild type (CS)</td><td>Does the cycle exist, and what shapes it?</td><td>Opening picture: each fly's net forward cycles over four days, a biased random walk whose slope is the cycle flux. Forward cycle, strongest at night, with a clock-locked daily rhythm. Entropy production, Onsager conductance, and sleep as a deep well. The forward step out of sleep is carried mainly by long sleep bouts.</td><td>Direction agrees in 81–100% of flies; the sleep-length memory holds at the hidden level.</td></tr>
+      <tr><td>2. Remove the clock (CS DD, then <em class="gene">per<sup>0</sup></em> DD)</td><td>Does the drive need the clock?</td><td>Clockless flies still circulate forward, with a flat daily profile: the clock modulates the drive but does not generate it. Irreversibility beneath the chain appears with and without a clock; the rising wake hazard appears only without one.</td><td>The hidden layer is thin: it gains what one extra minute of memory gains.</td></tr>
+      <tr><td>3. Dial sleep down (<em class="gene">fumin</em>, <em class="gene">sss</em>, <em class="gene">Sh<sup>mns</sup></em>)</td><td>Does sleep amount set the drive, and what sets the direction?</td><td>Both invert the sleep well, but <em class="gene">fumin</em> drives the cycle hardest while <em class="gene">sss</em> reverses it by day and has the lowest conductance. Sleep amount and broken detailed balance come apart: within every genotype, sleep amount sets how often the cycle turns, never which way (main panel: flux and direction against sleep). <em class="gene">Sh<sup>mns</sup></em> reverses the cycle by day like <em class="gene">sss</em>: the reversal follows the Shaker pathway, not short sleep.</td><td>Reversal, lowest conductance and inverted well all hold at the hidden level, so none is a scoring artefact.</td></tr>
+      <tr><td>Support</td><td>—</td><td>dFB/VNC silencing reduces sleep without changing the drive (backs act 3); deprivation is a null.</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><strong>Reference for clockless flies.</strong> The fair comparison for <em class="gene">per<sup>0</sup></em> in darkness is wild type in darkness (CS DD), not CS in light–dark; act 2 sets them side by side.</p>
+</section>
+
+<section class="part">
+  <div class="part-head"><div class="eyebrow">Part 1</div><h2>The cycle and its physics</h2></div>
+
+  <article class="finding">
+    <h2 class="claim">Act 1 opening: wild-type flies drift around the loop in the forward direction, like a biased random walk.</h2>
+    <div class="plate"><img src="img/figAct1_cumulative_walk.png" alt="Cumulative net forward sleep-wake cycles of each CS fly over four days in light-dark and in constant darkness, with the mean and its spread."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>Each line counts one fly's completed loops forward minus backward. Flies complete about one loop every three hours, each lasting roughly half an hour, but most are cancelled by loops the other way. What survives is a steady forward drift whose slope is the cycle flux J: about one net cycle every 6 h at night and every 27 h by day in light&ndash;dark, every 10 h in constant darkness. Single flies wander; the drift stands clear of their spread only over days.</p></div>
+      <div><h3>Neurobiology</h3><p>The staircase in light&ndash;dark (flat by day, climbing at night) is the clock's imprint, previewing the daily rhythm quantified later. In constant darkness the climb is smoother but still forward.</p></div>
+    </div>
+    <p class="tag">Descriptive · y equals net completed cycles to within the loop in progress (checked) · net loops per hour equal J to within 0.002 · 4–6-h windows show no measurable direction (PRESPEC 25) · reproduced in MATLAB · SI Fig. S13, Table S5</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">Each fly is described two ways: by its observed quiet, active and sleep minutes, and by a hidden Markov model that allows those labels to be wrong. The model's hidden states turn out to be the observed states.</h2>
+    <div class="plate"><img src="img/fig1_hmm_emissions.png" alt="Median emission matrices of the three-state hidden Markov model for five genotypes: hidden states map onto quiet wake, active wake and sleep."></div>
+    <div class="readings">
+      <div><h3>Why a hidden model at all</h3><p>Three reasons. The labels are scored from beam crossings with a threshold, so a minute near the quiet/active boundary can be misclassified. Dissipation measured on observed states is only a lower bound; hidden states could carry more. And fly sleep is known to have internal stages that behaviour may not show directly.</p></div>
+      <div><h3>What it shows</h3><p>Each hidden state emits mostly one symbol: quiet wake 80–94% of the time, active wake 91–96%, sleep 100%. The hidden model is therefore the observed description plus a small allowance for misclassification. The rest of this report uses the observed states and brings the hidden model in as a check wherever a result might be a scoring artefact.</p></div>
+    </div>
+    <p class="tag">Hidden Markov model, 3 states, one per fly (182 flies with identified states; no fits for CS in constant darkness) · checks appear in the sleepless reversal, the conductance ranking, the memory result and Part 4</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">Three states, not two or four: sleep–wake behaviour is better described by quiet wake, active wake and sleep than by wake and sleep alone, and adding a fourth state does not help in most flies.</h2>
+    <div class="plate"><img src="img/figS_hmm_order_bic.png" alt="Fraction of flies whose Bayesian information criterion is lowest for two, three or four hidden states, per genotype, with two definitions of sample size."></div>
+    <div class="readings">
+      <div><h3>The three models compared</h3><p><strong>Two states</strong> is the classic description: one wake state, in which quiet and active minutes are just noisy readings, plus sleep. <strong>Three states</strong> treats quiet and active wake as different states. <strong>Four states</strong> lets the data add one more; in most genotypes the extra state became a second active-wake state, and in clockless flies in constant darkness it became a second sleep state (16 of 25 flies), the "quiet, active, sleep, deep sleep" alternative.</p></div>
+      <div><h3>Result</h3><p>Three states had the lowest BIC in 76–96% of flies of every genotype. Two states were far worse (BIC higher by about 190–330, median per genotype); four states were somewhat worse (about 20–80). Only <em class="gene">per<sup>0</sup></em> in constant darkness leaned to four states under a lighter penalty (40% of flies), using the extra state for sleep, in line with its extra memory and its wake-hazard rise.</p></div>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Genotype</th><th>Best by BIC: 2 / 3 / 4 states</th><th>Lighter penalty: 2 / 3 / 4</th><th>4-state model's extra state</th></tr></thead>
+      <tbody>
+        <tr><td>CS</td><td class="mono">0 / 96 / 4%</td><td class="mono">0 / 88 / 12%</td><td>second active wake (17 of 25)</td></tr>
+        <tr><td><em class="gene">per<sup>0</sup></em> LD</td><td class="mono">15 / 78 / 7%</td><td class="mono">4 / 89 / 7%</td><td>second active wake (17 of 27)</td></tr>
+        <tr><td><em class="gene">per<sup>0</sup></em> DD</td><td class="mono">8 / 76 / 16%</td><td class="mono">4 / 56 / 40%</td><td>second sleep (16 of 25)</td></tr>
+        <tr><td><em class="gene">fumin</em></td><td class="mono">6 / 85 / 9%</td><td class="mono">2 / 72 / 26%</td><td>second active wake (47 of 53)</td></tr>
+        <tr><td><em class="gene">sleepless</em></td><td class="mono">5 / 95 / 0%</td><td class="mono">5 / 91 / 4%</td><td>second active wake (49 of 57)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tag">What this supports: three dynamically distinct states. What it does not: that activity in wake falls into two discrete levels (bimodality was not tested; the quiet/active boundary is a threshold) · 187 flies · Separately, the three-state hidden model is not preferred over the plain observed chain (Part 4)</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">Flies circulate through sleep in one preferred direction: they fall asleep through quiet wake and wake up into active wake.</h2>
+    <div class="plate"><img src="img/figA1_direction_flux_observable.png" alt="Per-fly observable current, cycle flux and entropy production for each genotype and light phase."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>A loop traversed more often one way than the other carries a net current. Detailed balance, the hallmark of equilibrium, is broken. The current (panel b) is clearly positive at night in wild-type CS, in <em class="gene">per<sup>0</sup></em>, in <em class="gene">fumin</em> and in constant darkness; it is weak in the light phase of CS and <em class="gene">per<sup>0</sup></em>. In <em class="gene">sleepless</em> it runs backwards by day (next finding).</p></div>
+      <div><h3>Neurobiology</h3><p>The quiet-wake state is a staging post on the way into sleep but is usually skipped on the way out. The mutants change how strongly flies use that route, and <em class="gene">sleepless</em> reverses it in the light phase.</p></div>
+    </div>
+    <p class="tag">Claims C1, C2 · robust to the quiet/active threshold and to 30-s resolution</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">Sleepless flies run the cycle backwards by day: they fall asleep from active wake and wake up into quiet wake.</h2>
+    <div class="plate"><img src="img/fig_sss_reversal.png" alt="Per-fly cycle flux of the observed chain and of the hidden Markov model for CS and sleepless in light and dark."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>The sign of the current flips. In the light phase the observed chain's flux averages −0.04 cycles/h (13 of 50 flies have no cycle in the light phase; of the 37 that do, 70% run backwards, p 0.002), and the hidden Markov model agrees (−0.06, p 7×10<sup>−5</sup>). At night the current is zero. The reversal holds at all three quiet/active thresholds and in the pre-registered model-free current.</p></div>
+      <div><h3>Neurobiology</h3><p>Losing <em class="gene">sleepless</em> (quiver, a regulator of the Shaker potassium channel) does not just weaken the route into sleep through quiet wake; by day it inverts it. Wild-type flies use quiet wake as the way in, while <em class="gene">sleepless</em> flies use it as the way out.</p></div>
+    </div>
+    <p class="tag">Claim C2 (sleepless) · group medians hide this because many sleepless flies have no qualifying transitions in a phase; per-fly values show it · triangles: the hidden-model check</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">A third short sleeper, <em class="gene">Shaker minisleep</em>, also runs the cycle backwards by day: the reversal follows the Shaker pathway, not short sleep.</h2>
+    <div class="plate"><img src="img/fig23_shmns.png" alt="Per-fly cycle flux in light and dark phases for CS, fumin, sleepless and Shaker minisleep, with medians and the share of flies running backward."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>By day 76% of <em class="gene">Sh<sup>mns</sup></em> flies circulate backward (median &minus;0.042 cycles/h; Holm p = 0.0003); at night there is no net direction, exactly the <em class="gene">sleepless</em> pattern. Direction does not depend on how much a fly sleeps, and the Onsager conductance is normal, so the reversal is neither a side effect of short sleep nor of a low conductance. Within <em class="gene">sss</em> and <em class="gene">Sh<sup>mns</sup></em> there are no separate forward- and backward-running flies: a fly's direction on some days does not predict it on others, so the reversal is a shift of the whole population. At the hidden level, Sh<sup>mns</sup> flies do differ in how strongly they reverse, but not in which way.</p></div>
+      <div><h3>Neurobiology</h3><p>SLEEPLESS regulates the Shaker potassium channel, and <em class="gene">Sh<sup>mns</sup></em> is a mutation in the channel itself. Both reverse the cycle by day, while <em class="gene">fumin</em>, a short sleeper through dopamine, runs it forward. The direction of the sleep&ndash;wake cycle tracks Shaker-dependent excitability.</p></div>
+    </div>
+    <p class="tag">Claim C15 · PRESPEC 23 and 29 (pre-registered) · comparisons with CS, fumin and sleepless cross recording runs · SI S13, Figs. S16&ndash;S17 · hidden-level test&ndash;retest with separate fits per half: Sh<sup>mns</sup> light &rho; +0.27, Holm 0.038 (consistency of each fly's reversal size, not subgroups); sss +0.17, n.s.</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">Running the cycle costs entropy, and the cost grows roughly with the square of the current, as for a system close to equilibrium.</h2>
+    <div class="plate"><img src="img/figA2_epr_j_onsager_observable.png" alt="Entropy production against cycle flux per fly, and the Onsager conductance per genotype."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>Entropy production ≈ J²/L is the linear-response (Onsager) regime. The conductance L is how much current the cycle carries per unit of dissipation. It is lowest in <em class="gene">sleepless</em> (0.15, against 0.27 in CS): at the same current, that cycle dissipates about twice as much. The cost depends on J² only, so it is blind to direction: the reversed <em class="gene">sleepless</em> cycle in the light phase (open points at J &lt; 0) costs the same as a forward cycle of the same strength. The square law is clearest in CS, <em class="gene">per<sup>0</sup></em> LD and <em class="gene">sleepless</em>, and ambiguous in <em class="gene">per<sup>0</sup></em> DD and <em class="gene">fumin</em>.</p></div>
+      <div><h3>Neurobiology</h3><p>The numbers are small, from a few hundredths to about a tenth of a nat per hour. The sleep–wake loop is only mildly driven, which fits a behaviour that is regulated but noisy.</p></div>
+    </div>
+    <div class="readings"><div><h3>Affinity per turn (panel c)</h3><p>Dividing entropy production by the current gives the driving force per turn of the cycle, A<sub>eff</sub>, in nats. For a single cycle this is the cycle affinity, and the two agree (CS 0.57 vs 0.47; <em class="gene">per<sup>0</sup></em> DD 0.64 vs 0.64; <em class="gene">fumin</em> 1.11 vs 1.09). Its exponential is the odds of a forward over a backward turn: about 1.6 to 1 in CS, about 3 to 1 in <em class="gene">fumin</em>, the most strongly driven cycle. Every value is about one nat per turn or less, which is why the near-equilibrium square law holds. The hidden model gives about twice these values, because observed dissipation is a lower bound.</p></div></div>
+    <p class="tag">Hidden-model check: same conductance ranking, <em class="gene">sleepless</em> lowest at both levels (observed 0.15, hidden 0.11–0.14) · Claims C4, C5 · <em class="gene">sleepless</em> vs CS firm; <em class="gene">per<sup>0</sup></em> DD vs CS only nominal</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">In wild-type and clock-mutant flies, sleep sits below quiet wake in the energy landscape; in the two short-sleeping mutants it sits above.</h2>
+    <div class="plate"><img src="img/figA3_landscape_observable.png" alt="State energies of active wake and sleep relative to quiet wake, per fly and phase, for all genotypes."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>Energies here are log-ratios of how much time is spent in each state (ln π<sub>Q</sub>/π<sub>S</sub>). They describe the occupancy landscape, not a measured free energy.</p></div>
+      <div><h3>Neurobiology</h3><p>In <em class="gene">fumin</em> and <em class="gene">sleepless</em>, which sleep little, sleep sits above quiet wake. These flies are "uphill" from sleep, which is the landscape version of their short sleep.</p></div>
+    </div>
+    <div class="readings"><div><h3>Hidden-model check</h3><p>The state energies are the same at both levels in every genotype (median sleep energy relative to quiet wake, observed against hidden: CS night −1.78 vs −1.85, <em class="gene">fumin</em> night 0.97 vs 1.07, <em class="gene">sleepless</em> night 1.38 vs 1.38; per-fly correlation 0.83–0.97). The landscape's routing prediction (now SI Fig. S6) also agrees in CS, <em class="gene">per<sup>0</sup></em> and <em class="gene">fumin</em> (same sign in 84–100% of flies), but not in <em class="gene">sleepless</em> (70%), where it depends on the rare sleep-to-quiet transition and is not interpreted. In CS by day only its sign, not its size, is reliable.</p></div></div>
+    <p class="tag">Claim C6 · supplementary Table S3</p>
+  </article>
+</section>
+
+<section class="part">
+  <div class="part-head"><div class="eyebrow">Part 2</div><h2>What drives and shapes the cycle</h2></div>
+
+  <article class="finding">
+    <h2 class="claim">The circadian clock modulates the cycle but does not create it: flies with a clock circulate most at night, the daily rhythm persists in constant darkness, and clockless <em class="gene">per<sup>0</sup></em> flies in darkness circulate at the same rate all day.</h2>
+    <div class="plate"><img src="img/figC10_clock_face.png" alt="Cycle flux by 2-hour clock bin for four genotype-condition pairs, with fitted daily rhythms and the size of rhythm expected by chance."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>The loop's current is modulated periodically, like a system under slow periodic driving. The daily rhythm in the current (amplitude ≈ 0.06–0.08 cycles/h) clears the chance level in CS with and without light. <em class="gene">per<sup>0</sup></em> in darkness shows no rhythm (0.006), which is the negative control.</p></div>
+      <div><h3>Neurobiology</h3><p>The clock does more than set when flies sleep; it sets how strongly they follow the quiet-wake route into sleep across the day. In light–dark cycles light and clock act together, and these data cannot separate them.</p></div>
+    </div>
+    <p class="tag">Claims C3, C10</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">Silencing neurons of the dorsal fan-shaped body or the ventral nerve cord reduces sleep, without detectably changing the cycle.</h2>
+    <div class="plate"><img src="img/figC12_kir_silencing.png" alt="Sleep, transition probabilities, sleep occupancy relative to quiet wake and cycle flux for control, dFB-silenced and VNC-silenced flies."></div>
+    <div class="readings">
+      <div><h3>Neurobiology</h3><p>VNC silencing cuts sleep by about 40%, by day and night; dFB silencing by about 19%, at night only. Silenced flies wake up more readily, and they fall asleep from quiet wake less readily (VNC at all times, dFB at night).</p></div>
+      <div><h3>Physics</h3><p>The direction and strength of the loop did not change detectably. This background's cycle is weak even in controls, so only a large change could have been seen. This is a circuit-level control, not a headline.</p></div>
+    </div>
+    <p class="tag">Claim C12 · constitutive Kir2.1; compared only with the enhancerless-GAL4 control</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">How much a fly sleeps sets how often its cycle turns, never which way it turns.</h2>
+    <div class="plate"><img src="img/fig22_J_vs_sleep_obs_hidden.png" alt="Per fly and phase, cycle flux and direction per transition against sleep minutes per hour, for CS, per0 DD, fumin and sss; observed chain (top) and hidden model (bottom)."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>Within each genotype, the direction per transition (panel b) does not depend on sleep amount in any block, and pooling the within-genotype correlations gives zero. The cycle flux (panel a) rises with sleep only in <em class="gene">fumin</em> at night: more sleep means more transitions, so more turns per hour in the same direction. At matched sleep in the dark (about 3 min per hour each), <em class="gene">fumin</em> runs forward and <em class="gene">sss</em> does not. Genotype, not sleep amount, sets the direction. The hidden model (bottom row, added after the observed result) says the same, more sharply: direction per sleep onset never depends on sleep, while the flux scales with sleep in the direction of each genotype, forward in <em class="gene">fumin</em> at night and backward in <em class="gene">sss</em> by day. If sleeping little merely weakened a forward cycle, the <em class="gene">sss</em> flies that sleep most should come closest to forward. Instead they run the cycle backward most often.</p></div>
+      <div><h3>Neurobiology</h3><p>The <em class="gene">sss</em> reversal is not just a consequence of sleeping little. Flies with no cycle at all are the shortest sleepers of their genotype.</p></div>
+    </div>
+    <p class="tag">Claim C14 · PRESPEC 22 (pre-registered, committed before running) · act 3 main panel · values rounded before ranking (fumin night flux ρ +0.59, Holm 0.003; sleepless day, hidden, −0.51, Holm 0.023) · reproduced in MATLAB · SI S12, Table S6</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">A single fly's cycle is a weak bias on a noisy walk: within a few hours its direction cannot be read, and the forward drift emerges only over days.</h2>
+    <div class="plate"><img src="img/fig25_cumulative_walk.png" alt="Cumulative net forward cycles per fly over the recording for five genotype-condition pairs, and histograms of net forward cycles in single 6-hour windows."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>A 6-h window holds only 5–10 sleep–active-wake transitions and on average less than one net forward cycle, so almost no window anywhere shows a measurable direction (4 forward, 0 backward among about 2,000), exactly what a constant forward process predicts. There is no sign of backward episodes. Each fly performs a biased random walk around the loop: over 3–4 days 80–85% of CS and <em class="gene">per<sup>0</sup></em> flies end net forward (about +10 cycles), while <em class="gene">sss</em> drifts backward.</p></div>
+      <div><h3>Neurobiology</h3><p>The direction is not something a fly expresses in a given afternoon; it is a small, persistent bias in which way it leaves sleep and enters it, visible only when many transitions are added up. That is why direction is a group- and multi-day property here.</p></div>
+    </div>
+    <p class="tag">PRESPEC 25 (pre-registered; the window-level test found nothing measurable: 4 forward, 0 backward among 5,130 windows) · cumulative walk descriptive · reproduced in MATLAB</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">Removing the clock does not make the cycle's direction less steady: loop by loop, <em class="gene">per<sup>0</sup></em> flies switch direction as often as wild type, and in both the sequence of directions is that of a fly tossing its own biased coin (about 60:40 forward), with no episodes of backward running.</h2>
+    <div class="plate"><img src="img/fig26_loop_sequence.png" alt="Loop barcodes for three flies, per-fly excess persistence of loop direction by genotype, observed versus chain-predicted persistence, and run-length distributions."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>Each completed loop is forward or backward (panel a). If the drive switched between forward- and backward-running modes, same-direction loops would cluster in runs longer than the fly's own Markov chain predicts. They do not, in any genotype (panel b, all corrected p &ge; 0.07; panel d, run lengths on the chain's line). The cycle is a constant bias, about 60:40 forward per loop, not a fluctuating drive.</p></div>
+      <div><h3>Neurobiology</h3><p>Removing the clock (<em class="gene">per<sup>0</sup></em> in darkness) does not make the direction any less steady than in wild type (no per0&ndash;CS difference). The bias is a stable property of how these flies move between sleep and wake, not a mode they drift in and out of.</p></div>
+    </div>
+    <p class="tag">PRESPEC 26 (pre-registered, committed before running) · act 2 main-text sentence · SI Fig. S12a,b · per0 against wild type p ≈ 0.3–0.4 (DD) and ≈ 0.6 (LD) · reproduced in MATLAB</p>
+  </article>
+
+  <div class="note"><strong>Sleep deprivation gave no result.</strong> After 9 h of night-time deprivation, nothing about the cycle changed beyond the ordinary drift between days in the same flies. Morning sleep rose steadily through the whole recording, so recovery sleep could not be told apart from that drift. Sleep in long bouts (at least 25 min), where recovery sleep is expected to show (Chowdhury et al. 2023, eLife), also rose no more than it did between baseline days (excess &minus;29 min, p 0.75; SI Fig. S14): the day-to-day drift is itself a drift of long bouts. Excluding 15 flies with suspect recordings (post hoc) changed no conclusion; two readouts, falling asleep from quiet wake and morning wake activity, moved without surviving correction and will be pre-registered. A repeat with undeprived and yoked controls recorded in parallel is needed (claim C11).</div>
+</section>
+
+<section class="part">
+  <div class="part-head"><div class="eyebrow">Part 3</div><h2>Memory and time</h2></div>
+
+  <article class="finding">
+    <h2 class="claim">Sleep remembers its own length: at night, the longer a CS fly has slept, the more likely it wakes straight into active wake.</h2>
+    <div class="plate"><img src="img/figC7_sleep_memory_observed.png" alt="Per-fly dependence of the waking route on sleep-bout length, and the probability of waking through quiet wake across bout length for CS at night."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>A memoryless (Markov) process would wake by the same route whatever the time asleep, the flat dashed line in panel b. The data fall away from it, so sleep carries a memory the minute-level states do not hold.</p></div>
+      <div><h3>Neurobiology</h3><p>Consistent with sleep deepening or changing over a bout: long night sleep ends differently from a short nap. The same memory appears in the hidden model's states, so it is not a product of the quiet/active threshold.</p></div>
+    </div>
+    <p class="tag">Claim C7 · CS dark and <em class="gene">per<sup>0</sup></em> LD light</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">In clockless flies in darkness, the chance that a wake bout ends falls over the first two minutes and then rises again, peaking around 15 minutes in.</h2>
+    <div class="plate"><img src="img/figC8_wake_hazard.png" alt="Wake-bout hazard against time awake for per0 and CS in constant darkness at four bin counts, with the falling-hazard null."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>A falling-then-rising hazard means wake is not a simple memoryless state, nor a mix of such states (a mix can only give a falling hazard); the bout has an internal course. Two attempts to explain the rise by the way bouts are scored were inconclusive.</p></div>
+      <div><h3>How sure</h3><p>Seen at two of four pre-set resolutions and not the other two, so it is real but fragile. Wild-type flies in darkness show no such rise, with enough data to have seen one. With one cohort of each, "the rise needs a broken clock" is not claimed.</p></div>
+    </div>
+    <p class="tag">Claim C8 · top row <em class="gene">per<sup>0</sup></em> DD, bottom row CS DD; dashed line: the best model whose hazard can only fall</p>
+  </article>
+</section>
+
+<section class="part">
+  <div class="part-head"><div class="eyebrow">Part 4</div><h2>Is there anything beneath the observed cycle?</h2></div>
+
+  <article class="finding">
+    <h2 class="claim">Mostly no: the observed states already carry the information, and only small extra irreversibility shows up below them.</h2>
+    <div class="plate"><img src="img/figA4_beneath_the_surface.png" alt="Hidden-layer comparisons: BIC, sources of the hidden model's gain, extra irreversibility from 3-minute memory, and the thermodynamic uncertainty ratio."></div>
+    <div class="readings">
+      <div><h3>What we found</h3><p>A hidden-state model's states map almost one-to-one onto quiet, active and sleep, and the plainer model is preferred in about three flies in four. Extra irreversibility beyond the observed loop appears in two places. In <em class="gene">per<sup>0</sup></em> darkness it shows up as a 3-minute memory (+0.06 nats/h; also <em class="gene">fumin</em> at night, with a caveat). In both darkness groups it shows up as a dependence of how long quiet and active wake last on the direction of travel (+0.08 nats/h, comparable to the loop's own cost). The way sleep is scored was checked and cannot produce it.</p></div>
+      <div><h3>What it means</h3><p>The precision of the cycle shows no hidden dissipation (uncertainty relation, panel d). Regulators such as the clock and the sleep homeostat cannot be read as hidden states fly by fly. They show up instead as slow changes of the observed rates.</p></div>
+    </div>
+    <p class="claim" style="font-size:15px">Hidden-Markov-model checks are part of this result, not left out: the model's states coincide with quiet wake, active wake and sleep (panels a–b); its circulation agrees in sign with the observed one in 81–100% of flies; and the sleep-length memory appears at the hidden level too (CS at night). These checks go in the main text and the supplement.</p>
+    <p class="tag">Claims C9, C9* · a stricter control (a time-reversible model of each fly's second-by-second activity, scored the same way) could not be built: no such model with up to six hidden states reproduced how often wake bouts occur</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">Where the direction-dependence sits: at night, an active spell right after waking lasts longer than the mirror-image active spell that ends in sleep; quiet spells do not differ.</h2>
+    <div class="plate"><img src="img/fig_dwell_direction_CS_night.png" alt="Survival curves of quiet-wake and active-wake stays on the way into and out of sleep, CS at night, and per-fly mean stays."></div>
+    <div class="readings">
+      <div><h3>What it shows</h3><p>CS flies at night (25 flies). Quiet-wake stays last about the same whether the fly is heading into sleep or coming out of it (2.7 vs 2.4 min). Active-wake stays are longer on the way out of sleep (4.4 vs 3.5 min, longer in 80% of flies), with a longer tail.</p></div>
+      <div><h3>What it means</h3><p>The extra irreversibility found in the waiting times is carried by active wake: after waking, flies stay active longer before slowing down than they do in the active spell that ends in sleep. It does not point to two kinds of quiet wake. Descriptive only; this block was not a pre-registered test.</p></div>
+    </div>
+    <p class="tag">Descriptive figure for claim C9* · same definitions as the waiting-time test</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">Falling asleep is not waking up played backwards, already in the raw second-by-second activity: flies wind down over about five minutes and are back to their usual activity within about twenty seconds of waking.</h2>
+    <div class="plate"><img src="img/fig_planB21_profiles_primary.png" alt="Activity in the five minutes before sleep onset, time-reversed, and after waking, for per0 and CS in constant darkness."></div>
+    <div class="readings">
+      <div><h3>What it adds</h3><p>The loop's direction does not depend on how we defined quiet and active minutes. It is visible in raw 1-second counts. It also gives the two timescales.</p></div>
+      <div><h3>What it does not add</h3><p>It is a confirmation of the loop, not new irreversibility beyond it. The loop's own direction already predicts this shape.</p></div>
+    </div>
+    <p class="tag">Claim C13</p>
+  </article>
+</section>
+
+<section class="part">
+  <div class="part-head"><div class="eyebrow">Supplement</div><h2>Hidden-Markov-model checks</h2></div>
+  <p class="claim" style="font-size:15px">The main figures use the observed states only. These two supplementary figures show the same results with the hidden-Markov-model check beside them, so a reader can see that the hidden level agrees.</p>
+
+  <article class="finding">
+    <h2 class="claim">The hidden model agrees with the observed cycle on direction and size.</h2>
+    <div class="plate"><img src="img/figS_A1_with_hmm_check.png" alt="Observable current, cycle flux and entropy production per fly, with the hidden Markov model's median beside each group."></div>
+    <div class="readings">
+      <div><h3>What it shows</h3><p>The grey triangles are the hidden model's medians. Its circulation has the same sign as the observed one in 81–100% of flies. Its cycle flux is about 1.0–1.2 times the observed value, and its entropy production about 1.2–3.6 times, as a model-based estimate rather than a bound.</p></div>
+      <div><h3>Why it is supplementary</h3><p>The observed values are the measurement; the hidden model's values depend on a model whose rates cannot be pinned down uniquely. Showing both lets a reader check that the conclusions do not hinge on that choice.</p></div>
+    </div>
+    <p class="tag">Fig S (A1 with HMM check) · figS_A1_with_hmm_check</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">The sleep-length memory appears at the hidden level too.</h2>
+    <div class="plate"><img src="img/figS_C7_memory_with_hmm_check.png" alt="Dependence of the exit route on sleep-bout length at the observed and hidden levels, and the exit probability across bout length for CS at night."></div>
+    <div class="readings">
+      <div><h3>What it shows</h3><p>Panel b repeats the memory test on the hidden model's states: CS at night shows the same effect (longer sleep, less often a quiet exit), so the memory is not a by-product of how quiet and active minutes were defined.</p></div>
+      <div><h3>One difference</h3><p>The dashed line in panel c is the hidden model's landscape prediction, defined slightly differently from the observed exit; the main-text figure uses a memoryless reference computed from the observed exits instead.</p></div>
+    </div>
+    <p class="tag">Fig S (memory with HMM check) · figS_C7_memory_with_hmm_check</p>
+  </article>
+</section>
+
+<section class="part">
+  <div class="part-head"><div class="eyebrow">Limits</div><h2>What the paper does not claim</h2></div>
+  <ul class="plain">
+    <li>That hidden states are the regulators (clock, homeostat, sleep circuits).</li>
+    <li>That the hidden model's entropy production is the true dissipation.</li>
+    <li>That the wake-hazard rise needs a broken clock.</li>
+    <li>That detailed balance is proven broken at a level below the observed loop.</li>
+    <li>Any effect of sleep deprivation.</li>
+    <li>Any comparison between the Kir2.1 flies and the other genotypes (different genetic background).</li>
+  </ul>
+</section>
+
+<section class="part">
+  <div class="part-head"><div class="eyebrow">Reference</div><h2>Which analysis supports which claim</h2></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Claim</th><th>In one line</th><th>Analyses (ledger names)</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">C1, C2</td><td>Quiet and active wake; directed loop</td><td class="mono">20b, 20d, 20e, 20m, 20s-A</td></tr>
+      <tr><td class="mono">C3, C10</td><td>Clock drives the loop</td><td class="mono">20c, 20s-A, 20w, 20w-B</td></tr>
+      <tr><td class="mono">C4, C5</td><td>Current, entropy, conductance</td><td class="mono">20s-A, 20j</td></tr>
+      <tr><td class="mono">C6</td><td>Energy landscape</td><td class="mono">20s-A, 20l</td></tr>
+      <tr><td class="mono">C7</td><td>Sleep-length memory</td><td class="mono">20k, 20m</td></tr>
+      <tr><td class="mono">C8</td><td>Wake-hazard rise in <em class="gene">per<sup>0</sup></em> DD</td><td class="mono">20r, 20r-A/B, 20u</td></tr>
+      <tr><td class="mono">C9, C9*</td><td>Beneath the loop</td><td class="mono">20n, 20o, 20p, 20q, 20v + amendment F</td></tr>
+      <tr><td class="mono">C11</td><td>Deprivation: no result</td><td class="mono">20t F4, 20x + post hoc P1–P2, PRESPEC 30, post hoc subset</td></tr>
+      <tr><td class="mono">C12</td><td>dFB / VNC silencing</td><td class="mono">20y, 20z (Part C; Part A withdrawn)</td></tr>
+      <tr><td class="mono">C13</td><td>Raw 1-s asymmetry</td><td class="mono">21</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</div>
+
+</body></html>

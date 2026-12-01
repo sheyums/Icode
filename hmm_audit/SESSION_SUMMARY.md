@@ -16,8 +16,10 @@ the pipeline. Raw data must be re-uploaded for any new analysis.
 2026-12-01 update: Sheyum re-uploaded both docs; saved as hmm_audit/docs_in/Methods_V8_upload_2026-12-01.docx and
 SI_upload_2026-12-01.docx. Checked: both saved 2026-11-09 ~23:45 UTC and contain every 11-09 change (Eqs 1-16, routing
 deviations dropped, Fig S6 routing, S12-S16, Sh^mns, death rule, R23E10/R60D05). These ARE the latest versions; edit them.
-Not yet in the docs (analysed after 11-09): PRESPEC 29 Amendment A (Methods still says hidden test-retest "not reported"),
-PRESPEC 30 long bouts, the deprivation post hoc subset.
+2026-12-01: those three later analyses (PRESPEC 29 Amendment A, PRESPEC 30, deprivation subset) were ADDED by
+docs_in/update_2026_12_01.py -> docs_in/out/MaterialsMethods_V8_2026-12-01.docx and SupplementaryInformation_2026-12-01.docx
+(the current masters). SI figures now S1-S17 (S14 long bouts, S15 Kir, S16 Sh^mns, S17 test-retest). Report source:
+hmm_audit/report_src/index.html (publish with url + edits).
 New working practice: work directly in /home/user/Icode/hmm_audit (repo) and commit often; scratchpad is not durable.
 
 ## Who / how
@@ -44,7 +46,7 @@ New working practice: work directly in /home/user/Icode/hmm_audit (repo) and com
 - Methods V8: equations 1-16 (routing deviations dropped), Mendeley fields flattened to plain text, new paragraphs
   for PRESPEC 22/25/26/27/29, Sh^mns and death rule, R23E10/R60D05; Sheyum confirmed it renders fine in Word.
 - SI (16 figs, 6 tables, S1-S13): Fig S6 routing (moved from main A3c), S12 loops (act 2 cites S12a,b), S13 walk,
-  S15 Sh^mns, S16 test-retest; Tables S5 loops, S6 C14 correlations.
+  S15 Sh^mns, S16 test-retest [renumbered 12-01: S16 Sh^mns, S17 test-retest]; Tables S5 loops, S6 C14 correlations.
 
 ## Story (PLANS "The story")
 Thesis: directed cycle W->Q->S->W breaks detailed balance; the clock shapes but does not create it; sleep amount

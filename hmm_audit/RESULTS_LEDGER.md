@@ -2659,3 +2659,12 @@ every file is byte-identical to the same-named file of the full set. Logs: hmm_a
 - Reading: removing the suspect flies does not change any verdict. With 13 flies the power is lower still; the two
   hints (quiet wake -> sleep up, wake activity down in the recovery morning) can be pre-registered for the new
   experiment.
+
+## 2026-12-01 Documents: PRESPEC 29 Amendment A, PRESPEC 30 and the post hoc deprivation subset added (no new results)
+Built from Sheyum's re-uploaded Methods V8 and SI (both the 2026-11-09 versions) by docs_in/update_2026_12_01.py;
+outputs docs_in/out/. Methods: the "Differences between flies" paragraph now describes the separate-fit hidden
+test-retest (replacing "not reported"); new paragraphs "Long sleep bouts" (PRESPEC 30) and "Post hoc subset" in the
+deprivation section; reference Chowdhury et al. 2023 added. SI: S13 gains the hidden test-retest paragraph; S8 gains
+the long-bout paragraph, new Fig. S14 (fig30_longbouts) and the post hoc subset paragraph; former Figs. S14-S16
+renumbered S15-S17; "Sh^mns" written as Shᵐⁿˢ throughout. Report (version 33): Figs. S16-S17, hidden test-retest
+line, long bouts and subset in the deprivation note. Numbers as in the ledger entries of 2026-11-10 and 2026-11-12.
