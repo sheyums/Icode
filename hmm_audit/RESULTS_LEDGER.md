@@ -2681,3 +2681,8 @@ file is a duplicate. Within each experiment the two groups have different length
 the same cohort across experiments (exp 1 deprived = exp 2 control). Fraction of seconds with any count < 1% in
 group1 control 9, 16 and group1 depr 9 (flagged for the death rule; not yet judged). Questions to Sheyum before the
 PRESPEC: start ZT and coverage of each file, fly identity across experiments, the missing ids.
+
+## 2026-12-14 Correction to the entry above (Sheyum): folder "groupK" = fly COHORT, not experiment
+Experiment 1 (9 h, intermittent): group1 depr (30 flies, 5.424 d) vs group2 control (31 flies, 5.424 d).
+Experiment 2 (~3.5 h, continuous): group2 depr (29 flies, 2.519 d) vs group1 control (30 flies, 2.521 d).
+Lengths now match within each experiment. Cohort 1: deprived in exp 1, control in exp 2; cohort 2 the reverse.
