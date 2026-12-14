@@ -2727,3 +2727,28 @@ Working assumption for PRESPEC 31's E1: flies rested between agitation episodes 
 as wake (immobility runs shorter than 5 min, cut by the next episode within 3 min), so the 9-h protocol fragmented
 scored sleep without creating the debt that drives a rebound. Not yet checked; a post hoc descriptive check is possible
 (immobile seconds and immobility run lengths during the deprivation window against the same window at baseline).
+
+## PRESPEC 32 (POST HOC, descriptive) — the first 4 h of recovery against the same ZT at baseline (2026-12-14; PRESPEC 765215f committed before running; code sqw32.py, fig32.py, this commit; depr31/s32_recovery.json, figures/fig32_recovery)
+Windows: E2 ZT20:02-24 (dark) vs E1 days 0-1 same minutes; E1 ZT0-4 of day 3 vs days 0-2. 29 deprived / 28 control
+(E2); 29 / 31 (E1). Pooled chains with fly-bootstrap 95% intervals; per-fly Deltas with Mann-Whitney (Holm for
+orientation over 16).
+E2, deprived flies, recovery against their own baseline:
+- Occupancy S 0.59 -> 0.65, W 0.26 -> 0.21, Q 0.15 -> 0.14 (E_S - E_Q -1.36 -> -1.52).
+- Transitions (pooled): S->W 0.032 -> 0.020 per min (log2 ratio about -0.65, interval excludes 0); Q->W 0.37 -> 0.28
+  (excludes 0); Q->S 0.071 -> 0.099 (excludes 0); W->S, W->Q, S->Q intervals include 0. Escape from S 0.043 -> 0.035.
+- Hourly: P(S->W) 0.55% vs 2.44% at baseline in ZT20-21, 1.54 vs 2.62 in ZT21-22, at baseline from ZT22 on;
+  sleep 51 vs 44 min in the first hour. Recovery is front-loaded into about 2 h.
+- Durations: quiet-wake runs 2.1 -> 2.6 min (per fly, p 0.002); sleep bouts 19 -> 23 min (n.s.); wake bouts unchanged;
+  pooled survival curves nearly overlap.
+- Cycle (pooled chain): J 0.29 [0.18, 0.41] -> 0.31 [0.19, 0.42] cycles/h; affinity 0.95 [0.63, 1.31] -> 1.05
+  [0.64, 1.53] nats/turn; EPR 0.27 -> 0.32 nats/h. UNCHANGED: fewer one-way transitions both ways, same net flux and
+  the same odds per turn.
+E2, control flies: disturbed in the same hours (sleep 37 vs 48 min in ZT20-21; P(S->W) 3.3% vs 1.3%), back to
+baseline by ZT22-23. Pooled J 0.19 -> 0.53, A 0.71 -> 1.77, EPR 0.14 -> 0.94; sleep bouts 27 -> 21 min. Cause unknown
+(device running until ZT20:02 nearby, handling at recording start, age, or carry-over from E1). The deprived-vs-control
+differences of PRESPEC 31's R0 (J p 0.0009, S->W p 7e-8) are therefore partly control arousal; per-fly Holm
+(orientation): S->W 1e-6, occupancy W 1e-4, S 0.001, J 0.011, sleep-bout duration 0.064, the rest >= 0.57.
+E1 (ZT0-4, light, no debt): nothing moves in either group (J, A, EPR near 0 throughout; all per-fly Holm 1).
+Reading (descriptive, post hoc): during the rebound, deprived flies consolidate sleep by suppressing waking into
+active wake and by steering quiet wake toward sleep; traffic around the cycle falls, but its net flux and affinity per
+turn stay at baseline. Needs a pre-specified repeat with controls kept away from the device.
