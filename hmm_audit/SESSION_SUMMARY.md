@@ -88,3 +88,5 @@ control, 9 h intermittent; E2 = group2 depr vs group1 control, ~3.5 h continuous
 E1: no rebound vs controls (gate fail) despite 335 min lost; controls disturbed at device onset. E2: rebound +34 min in
 ZT20-24 (gate pass); next-morning cycle unchanged; within ZT20-24 (descriptive) fewer S->W, lower J vs controls.
 Hints (Q->S, wake activity) not confirmed. Code sqw31*.py, fig31.py; results depr31/.
+- Sheyum (2026-12-14): Wiggin et al. 2020 (PNAS, P(Wake)/P(Doze)) has errors: an ad hoc, unjustified 4-state HMM
+  and a tautological argument. Do not cite it as support; if cited at all, only critically.
