@@ -29,3 +29,9 @@ For both groups (deprived, control) in both experiments.
 
 ## Output
 sqw33.py -> depr31/s33_branching.json; fig33_branching (new figure; fig32 kept as the record). Ledger entry.
+
+## Addendum (2026-12-14, after seeing the hourly branching ratios): hourly A and J with intervals
+The hourly ratios suggested that in deprived flies the first hour of recovery has A near 0 and later hours exceed
+baseline, so the 4-h conservation of A could be an average of a stall and an overshoot. Added, descriptive only:
+pooled A and J per hour (E2, ZT20-24; deprived and control; PRE / REC / POST as above) with fly-bootstrap 95%
+intervals (1000, seed 2027), and the difference REC - POST per hour. Code sqw33_hourly.py.
