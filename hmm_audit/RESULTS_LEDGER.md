@@ -2721,3 +2721,9 @@ transition, long-bout or bout-duration readout. In the first ~4 h of recovery it
 woke into active wake less often than controls, and their cycle flux was lower relative to controls; this is the
 rebound seen through the cycle (fewer wakings), not a reversal. The pre-registered hints (Q->S up, wake activity down)
 are not confirmed in either experiment.
+
+## 2026-12-14 Interpretation of E1 (Sheyum; an assumption, not a result)
+Working assumption for PRESPEC 31's E1: flies rested between agitation episodes in a way the 5-min criterion scores
+as wake (immobility runs shorter than 5 min, cut by the next episode within 3 min), so the 9-h protocol fragmented
+scored sleep without creating the debt that drives a rebound. Not yet checked; a post hoc descriptive check is possible
+(immobile seconds and immobility run lengths during the deprivation window against the same window at baseline).
