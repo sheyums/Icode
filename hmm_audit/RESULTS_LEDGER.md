@@ -2752,3 +2752,24 @@ E1 (ZT0-4, light, no debt): nothing moves in either group (J, A, EPR near 0 thro
 Reading (descriptive, post hoc): during the rebound, deprived flies consolidate sleep by suppressing waking into
 active wake and by steering quiet wake toward sleep; traffic around the cycle falls, but its net flux and affinity per
 turn stay at baseline. Needs a pre-specified repeat with controls kept away from the device.
+
+## PRESPEC 33 (POST HOC, descriptive) — recovery in branching ratios, PRE and POST references (2026-12-14; PRESPEC 1f80fb6, addendum committed before its run; code sqw33.py, sqw33_hourly.py, fig33.py, this commit; depr31/s33_branching.json, s33_hourly_AJ.json, figures/fig33_branching)
+beta_Q = Q->S/(Q->S+Q->W), beta_W = W->S/(W->S+W->Q), beta_S = S->W/(S->W+S->Q); A = logit beta_Q + logit beta_S
+- logit beta_W (exact; dwell times cancel). PRE = E1 baseline, POST = later nights of the same E2 recording, same ZT.
+E2 deprived, ZT20:02-24 pooled (PRE / REC / POST):
+- beta_S 0.735 / 0.580 / 0.680: REC lower than both (REC-PRE [-0.25, -0.06]; REC-POST [-0.18, -0.006]). Controls
+  the other way (0.659 / 0.774 / 0.685). Per-fly deprived vs control change: p 0.0024 (vs PRE), 0.028 (vs POST).
+- beta_Q 0.159 / 0.260 / 0.236: REC above PRE but NOT above POST ([-0.03, +0.08]); controls likewise
+  (0.174 / 0.227 / 0.207). CORRECTION to PRESPEC 32's reading: the rise of Q->S is a difference between recording
+  weeks or sessions, not a recovery effect.
+- beta_W 0.169 / 0.145 / 0.200: REC below POST ([-0.115, -0.000]).
+- A 0.95 / 1.05 / 0.96 and J 0.29 / 0.31 / 0.30 over the 4 h: unchanged against both references.
+Hourly (addendum; 1000 fly bootstraps): deprived ZT20-21 J -0.02 [-0.16, 0.13] vs +0.32 PRE / +0.38 POST (REC-POST
+[-0.64, -0.15], REC-PRE [-0.57, -0.12]); A -0.12 [-1.35, 1.04] (REC-POST [-3.16, -0.30]). In that hour beta_S 0.42
+(PRE 0.71, POST 0.64) and beta_W 0.41 (0.25, 0.18): flies fall asleep straight from active wake and wake into quiet
+wake, i.e. both legs take the backward route, and the cycle stalls. ZT22-23: J +0.62 [0.37, 0.90], above both
+(REC-POST [0.15, 0.65]); A 1.71. ZT21-22 and ZT23-24 at baseline. The 4-h conservation of J and A is an average of a
+1-h stall and a later overshoot. Controls: J and A raised in ZT20-21 (0.66, 2.2) then near baseline.
+E1 (ZT0-4, no debt): no recovery-specific change in any beta, A or J.
+Reading (post hoc, descriptive; hypotheses for a pre-registered repeat): under high sleep pressure the cycle loses its
+direction for about an hour (entry from active wake, exit to quiet wake), then over-runs forward and returns.
