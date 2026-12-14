@@ -2686,3 +2686,38 @@ PRESPEC: start ZT and coverage of each file, fly identity across experiments, th
 Experiment 1 (9 h, intermittent): group1 depr (30 flies, 5.424 d) vs group2 control (31 flies, 5.424 d).
 Experiment 2 (~3.5 h, continuous): group2 depr (29 flies, 2.519 d) vs group1 control (30 flies, 2.521 d).
 Lengths now match within each experiment. Cohort 1: deprived in exp 1, control in exp 2; cohort 2 the reverse.
+
+## PRESPEC 31 — controlled deprivation, two experiments (2026-12-14; PRESPEC fa61603 + Amendments A 6963521, B c857579, rationale/weighting 1d4abf7/136d6c0, all committed before computing; code sqw31_timing.py, sqw31.py, fig31.py, this commit; depr31/timing.json, depr31/flies/, depr31/s31_depr.json, figures/fig31_depr)
+Data: CS_2_groups_2_deprivations.zip (SHA-256 497bab47...). Contrast throughout: deprived Delta vs control Delta
+(each fly against its own E1 baseline), Mann-Whitney, medians, bootstrap 95% interval of the difference.
+Stage T: E1 starts at ZT0 (all lights-off at 0 min; two lights-on located 50-57 min early = morning anticipation;
+rule -> median offset 0). E2 starts at ZT18:51 (four transitions agree, -50 to -52 min), deprivation ends 71 min
+after start = ZT20:02 (deprived 2-4x control activity, then near zero from minute 72).
+Records: E1 30 deprived (1 dead: cohort 1 fly 9) vs 31 controls; E2 29 deprived vs 28 controls (matched to E1).
+Compliance: E1 deprived slept 76 min in ZT15-24 against 416 at baseline (sleep lost median 335 min, range 103-436);
+E1 CONTROLS slept 375 against 396 and dropped to about 22 min in the first hour of deprivation (from about 47): the
+running device or handling disturbed the controls too (descriptive). E2: in the recorded 71 min of deprivation,
+deprived 0.3 min sleep, controls 46 min.
+- GATE E1 (sleep ZT0-6 of day 3): deprived -0.3 min, controls +4.3; diff -4.5 [-26, +27], p 0.40 -> FAIL.
+  By the fixed rule E1 is "deprivation not demonstrated" (no rebound despite 335 min scored loss); its cycle readouts
+  are not interpreted. Every E1 family null (H, C, P: all Holm 1; secondary all Holm >= 0.38). Dose: sleep lost vs
+  Delta sleep ZT0-6 rho +0.03, p 0.89. Per-day sleep of deprived flies on days 3-4 (979, 972 min) equals baseline.
+- GATE E2 (sleep ZT20:02-24 of the deprivation night): deprived +16.1 min (p 0.003), controls -17.5 (p 0.004);
+  diff +33.5 [+17, +51], Cliff +0.60, p 9.5e-5 -> PASS. Long-bout sleep in that window +60 min [+29, +85]
+  (descriptive, p 1.2e-4). The rebound is over by the morning: L1 sleep diff -18.5, Holm 0.49.
+- E2 families (L1 = ZT0-6 next morning; RD1 = next day): H all Holm >= 0.49; C (c_obs, J, EPR) Holm 0.68 each;
+  P not confirmed (Q->S diff -0.003, Holm 0.56; wake activity 0, Holm 0.87); secondary all Holm 1.
+- E2 descriptive, ZT20-24 (dark, ~4 h; not a pre-specified test): J deprived -0.13 vs controls +0.44 cycles/h,
+  diff -0.57 [-0.76, -0.13], p 0.0009, Cliff -0.51; P(S->W) deprived -0.012 vs controls +0.013, diff -0.025, p 7e-8,
+  Cliff -0.83; c_obs diff -0.15, p 0.053. Absolute medians: deprived J 0.38 -> 0.25, P(S->W) 0.028 -> 0.023,
+  mean bout 19 -> 23 min; controls J 0.25 -> 0.76, P(S->W) 0.026 -> 0.042, mean bout 27 -> 21 min. Half or more of
+  the contrast is the CONTROLS waking more than at their E1 baseline (later week; cohort 1 was deprived in E1).
+  Holm over the 11 descriptive R0 readouts would leave P(S->W) and J below 0.01; still descriptive by the PRESPEC.
+- Carry-over (cohort 1 as E2 control vs cohort 2 as E1 control, descriptive): all p >= 0.18 except wake activity
+  (0 vs -0.017, p 0.009).
+Reading (fixed rule): E2 carries the weight (rebound demonstrated); E1 does not (no rebound). In E2, sleep pressure
+strong enough to give a rebound did NOT change the cycle's direction, flux or dissipation the next morning, nor any
+transition, long-bout or bout-duration readout. In the first ~4 h of recovery itself (descriptive), deprived flies
+woke into active wake less often than controls, and their cycle flux was lower relative to controls; this is the
+rebound seen through the cycle (fewer wakings), not a reversal. The pre-registered hints (Q->S up, wake activity down)
+are not confirmed in either experiment.

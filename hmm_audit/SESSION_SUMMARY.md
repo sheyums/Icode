@@ -81,3 +81,10 @@ reversed by day C15; C14; PRESPEC 29 no subgroups) | Support: silencing, depriva
   the R23E10/R60D05 line descriptions.
 - Separate new project (another agent): HMM on raw 0.2-s beam-position data, 8-week ageing experiment; brief given
   in chat (hierarchical vs time-dependent HMM; finer resolution can only reveal more irreversibility; survivor bias).
+
+## 2026-12-14 Controlled deprivation (PRESPEC 31; ledger has numbers)
+Data CS_2_groups_2_deprivations.zip (in scratchpad data_depr2/; folders = fly cohorts: E1 = group1 depr vs group2
+control, 9 h intermittent; E2 = group2 depr vs group1 control, ~3.5 h continuous, starts ZT18:51, ends ZT20:02).
+E1: no rebound vs controls (gate fail) despite 335 min lost; controls disturbed at device onset. E2: rebound +34 min in
+ZT20-24 (gate pass); next-morning cycle unchanged; within ZT20-24 (descriptive) fewer S->W, lower J vs controls.
+Hints (Q->S, wake activity) not confirmed. Code sqw31*.py, fig31.py; results depr31/.

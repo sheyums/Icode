@@ -1,0 +1,35 @@
+{
+ "E1": {
+  "n_controls": 31,
+  "offsets_min": [
+   0,
+   -50,
+   0,
+   -1,
+   0,
+   -57,
+   0,
+   0,
+   0,
+   -2
+  ],
+  "median": 0.0,
+  "pass_10min": false
+ },
+ "E2": {
+  "n_controls": 30,
+  "offsets_min": [
+   -77,
+   -50,
+   -50,
+   -51,
+   -52
+  ],
+  "median": -51.0,
+  "start_ZT_h": 18.85,
+  "n_deprived": 29,
+  "end_of_deprivation_min_after_start": 71,
+  "end_of_deprivation_ZT_h": 20.033333333333335,
+  "minutes_above_3x": 37
+ }
+}
