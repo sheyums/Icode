@@ -148,3 +148,18 @@ leaves no rest before deprivation ends. Which experiment carries more weight in 
 extra recovery sleep (the gate: deprived minus control Delta sleep in R0, with its interval), not by any cycle
 result. An experiment without a rebound is read as "deprivation not demonstrated" and its cycle readouts are not
 interpreted.
+
+## Amendment B (2026-12-14, before any computation): baselines around E1's deprivation night
+Found while writing the code: E1's deprivation (day 2 ZT15-24) lies INSIDE the baseline days 0-2. It is cohort 1's
+own deprivation night, and cohort 1's E1 days are also its E2 baseline. Fixed, identically for every fly in both
+cohorts and both experiments:
+- Windows that overlap ZT15-24 (whole days RD1, RD2; E2's R0 night window) take baseline days 0-1. Windows inside
+  ZT0-15 (R0 of E1, L1) take days 0-2, which are clean.
+- Wake references r_f (light, dark) come from E1 seconds [0, day 2 ZT15), i.e. days 0-1 and day 2 up to ZT15, so the
+  deprivation night never sets the Q/W boundary.
+- Ratio readouts (c_obs, J, EPR, transition probabilities, wake activity, mean bout duration, long-bout share, exit
+  and entry fractions) are computed on the pooled minutes or bouts of the baseline days, as in 20x. Amount readouts
+  (sleep, long-bout sleep) are the mean per baseline day, as in PRESPEC 30.
+- Wake activity = median active fraction (seconds with a count / 60) over Q and W minutes of the window.
+- Transition probability i->j = pairs i->j arriving in the window / all pairs leaving i (self included) arriving in
+  the window.
