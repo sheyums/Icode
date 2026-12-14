@@ -108,3 +108,35 @@ protocols differ in duration, timing, recovery phase, order and cohort, so no te
 ## Output
 `sqw31.py` (per-fly results saved one file at a time under hmm_audit/depr31/, resumable; derived values only, no raw
 data) -> `s31_depr.json`, `fig31_*`. Ledger entry with commit hashes. Raw data stays in the scratchpad.
+
+## Amendment A (2026-12-14, before any computation; Sheyum): the two experiments are treated alike
+"Primary" and "secondary" experiment are withdrawn: no experiment has priority. The sections "E1 (the primary
+experiment)" and "E2 (the second protocol; secondary experiment)" above are REPLACED by the following, which applies
+identically to E1 and E2. Everything else (design, Stage T, records, contrasts, reading) stands.
+
+Recovery time is counted from the end of deprivation, on the ZT clock:
+- R0 = the first hours after deprivation, up to the next lights-off-to-on boundary or 6 h: E1 ZT0-6 of day 3 (light);
+  E2 end of deprivation to ZT24 (about 5 h, dark). The two differ in light phase; this is the protocol, not a choice.
+- L1 = ZT0-6 of the first light phase after deprivation (E1: day 3, the same as R0; E2: the morning after).
+- RD1, RD2 = the first and second whole ZT0-24 days after deprivation (E1: days 3, 4; E2: the two whole days
+  recorded after the deprivation night; both experiments have two).
+Baseline for every fly in both experiments: the same ZT window on ITS E1 days 0-2 (E1 controls: undisturbed days;
+cohort 1: days before its E1 deprivation). Contrast: deprived against control Delta, Mann-Whitney, as above.
+
+Per experiment, the same families, each Holm-corrected within that experiment:
+- Gate: sleep in R0 (deprived Delta > control Delta, p < 0.05). Reported in any case.
+- Family H (Holm over 3): long-bout sleep (>= 25 min) over RD1; mean duration of sleep bouts starting in RD1;
+  sleep in L1.
+- Family C (Holm over 3): c_obs, count J, count EPR in L1.
+- Family P (Holm over 2; predicted direction must hold): Q->S probability in L1 higher; median active fraction of wake
+  minutes in L1 lower.
+- Secondary (Holm over 10): long-bout sleep over RD2; the >= 30-min criterion over RD1; long-bout share of sleep in
+  RD1; long-bout exit to active wake and entry from quiet wake in RD1; the other five transition probabilities in L1.
+- Descriptive: c_obs, J, EPR and the six transitions in R0 (for E1 this is L1; for E2 a 5-h dark window, noisy per
+  PRESPEC 25); per-day medians of sleep, long-bout sleep, bout number and duration; compliance (sleep during the
+  recorded part of deprivation: all 9 h in E1, about the last 1 h in E2).
+- Dose-response: E1 only, because only E1 records the whole deprivation (sleep lost per deprived fly against Delta
+  sleep in R0, Delta long-bout sleep in RD1, Delta J and Delta c_obs in L1; Spearman, uncorrected).
+- Carry-over check (E2, descriptive): as above.
+Reporting: the two experiments side by side in every table and figure, E1 and E2 in recording order. Across-protocol
+comparison stays descriptive.
