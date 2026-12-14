@@ -2668,3 +2668,16 @@ deprivation section; reference Chowdhury et al. 2023 added. SI: S13 gains the hi
 the long-bout paragraph, new Fig. S14 (fig30_longbouts) and the post hoc subset paragraph; former Figs. S14-S16
 renumbered S15-S17; "Sh^mns" written as Shᵐⁿˢ throughout. Report (version 33): Figs. S16-S17, hidden test-retest
 line, long bouts and subset in the deprivation note. Numbers as in the ledger entries of 2026-11-10 and 2026-11-12.
+
+## 2026-12-14 New deprivation data received: format and timing check only (no behaviour computed)
+CS_2_groups_2_deprivations.zip (SHA-256 497bab474b132393...), four folders, 1-s beam-crossing counts (integers
+0-28, no gaps or negatives), one fly per file. Folder "groupK" = deprivation experiment K (Sheyum).
+- group1 depr: 30 files (ids 1-32 without 10, 14), 468,670 s (5.424 d) each.
+- group1 control: 30 files (ids 2-32 without 24), 217,799 s (2.521 d) each.
+- group2 control: 31 files (ids 1-31), 468,662 s (5.424 d) each.
+- group2 depr: 29 files (ids 1-31 without 10, 14), 217,656 s (2.519 d) each.
+No two folders share an identical stretch of recording (600-s blocks compared for the first three common ids), so no
+file is a duplicate. Within each experiment the two groups have different lengths; recordings of equal length pair
+the same cohort across experiments (exp 1 deprived = exp 2 control). Fraction of seconds with any count < 1% in
+group1 control 9, 16 and group1 depr 9 (flagged for the death rule; not yet judged). Questions to Sheyum before the
+PRESPEC: start ZT and coverage of each file, fly identity across experiments, the missing ids.
