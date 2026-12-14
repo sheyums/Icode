@@ -140,3 +140,6 @@ Per experiment, the same families, each Holm-corrected within that experiment:
 - Carry-over check (E2, descriptive): as above.
 Reporting: the two experiments side by side in every table and figure, E1 and E2 in recording order. Across-protocol
 comparison stays descriptive.
+Rationale (Sheyum): each experiment has one strength and one weakness. E1 has its own in-run baseline, but its
+deprivation is leaky (flies can rest between agitation episodes). E2 has a shorter but tighter deprivation, but no
+in-run baseline (it borrows each fly's E1 baseline). Neither dominates, so they are weighed equally.
