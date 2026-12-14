@@ -143,3 +143,8 @@ comparison stays descriptive.
 Rationale (Sheyum): each experiment has one strength and one weakness. E1 has its own in-run baseline, but its
 deprivation is leaky (flies can rest between agitation episodes). E2 has a shorter but tighter deprivation, but no
 in-run baseline (it borrows each fly's E1 baseline). Neither dominates, so they are weighed equally.
+Weighting rule (Sheyum, fixed before any computation): E2 is the likelier to have inflicted real sleep loss, since it
+leaves no rest before deprivation ends. Which experiment carries more weight in the reading is decided by the measured
+extra recovery sleep (the gate: deprived minus control Delta sleep in R0, with its interval), not by any cycle
+result. An experiment without a rebound is read as "deprivation not demonstrated" and its cycle readouts are not
+interpreted.
