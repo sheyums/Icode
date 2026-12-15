@@ -2802,3 +2802,17 @@ deprivation section: design, timing and records, contrasts (PRESPEC 31 + Amendme
 1982, Daan et al. 1984, Donlea et al. 2014, 2018, Huber et al. 2004, Liu et al. 2016 (from memory; to verify).
 Wiggin et al. 2020 removed: its clause in the HMM motivation ("processes visible only in transition probabilities")
 and its reference (Sheyum's critique, 2026-12-14). 84 equation zones, no empty table cells.
+
+## PRESPEC 34 addendum (POST HOC, descriptive) — entropy production across window lengths (2026-12-15; addendum committed before running; code sqw34_epr.py, this commit; depr31/s34_epr.json)
+E2 deprived, 29 flies; EPR of the pooled chain (nats/h), PRE / REC / POST; EPR = J*A holds exactly in every window.
+- 4 h (ZT20-24): 0.27 / 0.32 / 0.29 (REC-POST [-0.24, 0.38]): unchanged.
+- 2 h: ZT20-22 0.38 / 0.03 / 0.32 (REC-POST [-0.68, 0.09]); ZT22-24 0.19 / 0.81 / 0.22 (REC-POST [-0.01, 1.35]);
+  ZT0-2 0.01 / 0.05 / 0.00.
+- 1 h: ZT20-21 0.34 / 0.002 / 0.60 (REC-POST [-1.30, -0.07]); ZT21-22 0.42 / 0.17 / 0.14; ZT22-23 0.07 / 1.06 /
+  0.17 (REC-PRE [0.13, 2.19], REC-POST [0.18, 1.98]); ZT23-24 0.36 / 0.54 / 0.27.
+- Time average of the hourly EPR over ZT20-24: 0.30 / 0.44 / 0.29 (REC-POST [-0.18, 0.60]), against 0.32 for the
+  4-h pooled chain: pooling the hours hides part of the dissipation (joint convexity of (a-b)ln(a/b), the log-sum
+  inequality), as coarse-graining states does.
+Reading: dissipation swings more than J or A (it is their product): near zero for the first hour, about 6x the
+reference in ZT22-23. Whether recovery costs more dissipation in total is not resolved (+50% time-averaged, interval
+includes 0).
