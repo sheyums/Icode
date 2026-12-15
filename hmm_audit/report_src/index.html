@@ -53,7 +53,7 @@ em.gene{font-style:italic}
 
 <div class="wrap">
 <header>
-  <div class="eyebrow">Drosophila sleep–wake dynamics · findings as of 2 Nov 2026 · analysis frozen · Methods V8 and Supplementary Information draft prepared</div>
+  <div class="eyebrow">Drosophila sleep–wake dynamics · findings as of 15 Dec 2026 · analysis frozen except the controlled deprivation experiment · Methods V8 and Supplementary Information draft prepared</div>
   <h1>The sleep–wake cycle, measured</h1>
   <p class="lede">Splitting wake into quiet and active minutes reveals that flies move around a loop, <span class="cycle">active → quiet → sleep → active</span>, more often in that direction than in reverse. That one observation lets us treat sleep with the tools of non-equilibrium physics: a current around the loop, the entropy it produces, and an energy landscape. Below, each finding is one sentence, one figure, and what it means.</p>
 </header>
@@ -68,7 +68,7 @@ em.gene{font-style:italic}
       <tr><td>1. Wild type (CS)</td><td>Does the cycle exist, and what shapes it?</td><td>Opening picture: each fly's net forward cycles over four days, a biased random walk whose slope is the cycle flux. Forward cycle, strongest at night, with a clock-locked daily rhythm. Entropy production, Onsager conductance, and sleep as a deep well. The forward step out of sleep is carried mainly by long sleep bouts.</td><td>Direction agrees in 81–100% of flies; the sleep-length memory holds at the hidden level.</td></tr>
       <tr><td>2. Remove the clock (CS DD, then <em class="gene">per<sup>0</sup></em> DD)</td><td>Does the drive need the clock?</td><td>Clockless flies still circulate forward, with a flat daily profile: the clock modulates the drive but does not generate it. Irreversibility beneath the chain appears with and without a clock; the rising wake hazard appears only without one.</td><td>The hidden layer is thin: it gains what one extra minute of memory gains.</td></tr>
       <tr><td>3. Dial sleep down (<em class="gene">fumin</em>, <em class="gene">sss</em>, <em class="gene">Sh<sup>mns</sup></em>)</td><td>Does sleep amount set the drive, and what sets the direction?</td><td>Both invert the sleep well, but <em class="gene">fumin</em> drives the cycle hardest while <em class="gene">sss</em> reverses it by day and has the lowest conductance. Sleep amount and broken detailed balance come apart: within every genotype, sleep amount sets how often the cycle turns, never which way (main panel: flux and direction against sleep). <em class="gene">Sh<sup>mns</sup></em> reverses the cycle by day like <em class="gene">sss</em>: the reversal follows the Shaker pathway, not short sleep.</td><td>Reversal, lowest conductance and inverted well all hold at the hidden level, so none is a scoring artefact.</td></tr>
-      <tr><td>Support</td><td>—</td><td>dFB/VNC silencing reduces sleep without changing the drive (backs act 3); deprivation is a null.</td><td>—</td></tr>
+      <tr><td>Support</td><td>—</td><td>dFB/VNC silencing reduces sleep without changing the drive (backs act 3). Controlled deprivation: unbroken deprivation gives a rebound paid back within the night, after which the cycle is unchanged; recovery reroutes the cycle without changing its average drive (post hoc).</td><td>—</td></tr>
     </tbody>
   </table></div>
   <p class="note"><strong>Reference for clockless flies.</strong> The fair comparison for <em class="gene">per<sup>0</sup></em> in darkness is wild type in darkness (CS DD), not CS in light–dark; act 2 sets them side by side.</p>
@@ -223,7 +223,36 @@ em.gene{font-style:italic}
     <p class="tag">PRESPEC 26 (pre-registered, committed before running) · act 2 main-text sentence · SI Fig. S12a,b · per0 against wild type p ≈ 0.3–0.4 (DD) and ≈ 0.6 (LD) · reproduced in MATLAB</p>
   </article>
 
-  <div class="note"><strong>Sleep deprivation gave no result.</strong> After 9 h of night-time deprivation, nothing about the cycle changed beyond the ordinary drift between days in the same flies. Morning sleep rose steadily through the whole recording, so recovery sleep could not be told apart from that drift. Sleep in long bouts (at least 25 min), where recovery sleep is expected to show (Chowdhury et al. 2023, eLife), also rose no more than it did between baseline days (excess &minus;29 min, p 0.75; SI Fig. S14): the day-to-day drift is itself a drift of long bouts. Excluding 15 flies with suspect recordings (post hoc) changed no conclusion; two readouts, falling asleep from quiet wake and morning wake activity, moved without surviving correction and will be pre-registered. A repeat with undeprived and yoked controls recorded in parallel is needed (claim C11).</div>
+  <div class="note"><strong>First deprivation experiment, without parallel controls (SI S8).</strong> After 9 h of night-time deprivation, nothing about the cycle changed beyond the ordinary drift between days in the same flies, and recovery sleep could not be told apart from that drift, including sleep in long bouts (Chowdhury et al. 2023, eLife; SI Fig. S14). This motivated the controlled experiments below.</div>
+
+  <article class="finding">
+    <h2 class="claim">With undisturbed controls recorded in parallel, unbroken deprivation produces a rebound that is paid back within the night; intermittent deprivation produces none, and neither changes the next morning&rsquo;s cycle.</h2>
+    <div class="plate"><img src="img/fig31_depr.png" alt="Hourly sleep of deprived and control flies around two deprivation protocols, the rebound per fly, the cycle in the first hours of recovery, and the dose-response for the intermittent protocol."></div>
+    <div class="readings">
+      <div><h3>What was done</h3><p>Two cohorts of CS males, swapped between two experiments. Experiment 1: 9 h of intermittent agitation (about 30 s in every 3-min window, ZT15&ndash;24). Experiment 2: about 3.5 h of continuous agitation ending at ZT20:02, so recovery began 4 h before lights-on. Each fly is compared with its own undisturbed baseline, and deprived flies with controls.</p></div>
+      <div><h3>What it shows</h3><p>Experiment 1: scored sleep fell by a median of 335 min, yet there was no rebound (&minus;4.5 min against controls, p 0.40) and no dose&ndash;response. Experiment 2: deprived flies slept 34 min more than controls in ZT20&ndash;24 (p 1&times;10<sup>&minus;4</sup>), mostly in long bouts, and the debt was paid by morning. Next morning, current, flux and entropy production were unchanged (Holm 0.68).</p></div>
+    </div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>Sleep pressure builds only when rest is blocked without gaps; with gaps of up to 3 min it leaks away, like an integrator that discharges between pulses. Once the debt is paid, the cycle&rsquo;s direction and dissipation are where they were.</p></div>
+      <div><h3>Neurobiology</h3><p>Flies probably rest between agitation episodes without reaching the 5-min sleep criterion. Because experiment 1 delivered more agitation than experiment 2 and produced no rebound, the rebound in experiment 2 follows sleep loss, not mechanical stimulation.</p></div>
+    </div>
+    <p class="tag">Claim C11 · PRESPEC 31 (pre-registered; both experiments weighed equally, with weight set in advance by the measured rebound) · no yoked controls · controls were disturbed when the device started · SI S14, Fig. S18</p>
+  </article>
+
+  <article class="finding">
+    <h2 class="claim">During recovery, sleep pressure reroutes the cycle without changing its average drive: for about an hour the cycle stalls, then it overshoots, and over the night its flux and affinity are back to baseline.</h2>
+    <div class="plate"><img src="img/fig34_branches.png" alt="The three branches of the cycle affinity, the affinity itself, the depths of sleep, quiet wake and active wake, and the cycle flux, in 2-h bins over the first 6 h after deprivation, compared with the same flies before and on later nights."></div>
+    <div class="readings">
+      <div><h3>How to read it</h3><p>The affinity is the sum of three branching log-odds, A = logit &beta;<sub>Q</sub> + logit &beta;<sub>S</sub> &minus; logit &beta;<sub>W</sub>, where &beta; is the share of a state&rsquo;s exits that go one way. Branching does not depend on how long a state lasts, so it does not restate sleep amount. Each deprived fly is compared with itself before deprivation and on later nights of the same recording.</p></div>
+      <div><h3>What it shows</h3><p>ZT20&ndash;22: the sleep-exit branch collapses (wakings go into quiet wake, not activity) and A falls from about 1.1 to 0.4; in the first hour flies also fall asleep straight from active wake, both legs take the backward route, and the flux stops (J &minus;0.02 against 0.32&ndash;0.38). ZT22&ndash;24: the active-wake branch swings the other way, A rises to 1.6 and J to 0.6. Over the 4 h, J (0.29 &rarr; 0.31) and A (0.95 &rarr; 1.05) are unchanged.</p></div>
+    </div>
+    <div class="plate"><img src="img/fig33_branching.png" alt="Hourly branching ratios out of sleep and active wake, branching ratios over the 4 h, the affinity as the sum of its branches, and hourly cycle flux with intervals."></div>
+    <div class="readings">
+      <div><h3>Physics</h3><p>Changing only state energies or symmetric barriers changes rates but never a cycle affinity; only a non-conservative force does (Schnakenberg 1976). Averaged over recovery, sleep pressure behaves like the first kind: routing and depths move, drive and dissipation do not. Hour by hour it does not: at peak pressure the cycle is close to detailed balance, then relaxes through an overshoot, like a driven system whose drive is switched off and restored. The routing relaxes within 1&ndash;2 h, a direct measure of the decay of process S.</p></div>
+      <div><h3>Neurobiology</h3><p>At peak pressure flies collapse into sleep from activity, bypassing quiet wake, and wake only briefly and quietly, as expected from the raised arousal threshold of rebound sleep. Sleep-drive circuits (R5 ellipsoid-body neurons, dorsal fan-shaped body) act as gain controls on sleep thresholds, which would act on the landscape. Shaker-pathway mutants instead reverse the drive, and fumin (dopamine) drives it hardest. Hypothesis: excitability and arousal set the drive; the homeostat sets depth and routing.</p></div>
+    </div>
+    <p class="tag">POST HOC and descriptive (PRESPEC 32&ndash;34) · experiment 2, 29 deprived flies · the rise in quiet wake &rarr; sleep seen against the week-earlier baseline also appears on later nights and in controls, so it is not a recovery effect · controls were aroused in the same hours, so this rests on each fly against itself · after lights-on (ZT0&ndash;2) the flux is near zero in all conditions and nothing can be distinguished · SI S14, Figs. S19&ndash;S20</p>
+  </article>
 </section>
 
 <section class="part">
@@ -317,7 +346,7 @@ em.gene{font-style:italic}
     <li>That the hidden model's entropy production is the true dissipation.</li>
     <li>That the wake-hazard rise needs a broken clock.</li>
     <li>That detailed balance is proven broken at a level below the observed loop.</li>
-    <li>Any effect of sleep deprivation.</li>
+    <li>Any effect of sleep deprivation on the cycle the next morning, or on its drive averaged over recovery; the hour-by-hour anatomy of recovery is post hoc and descriptive.</li>
     <li>Any comparison between the Kir2.1 flies and the other genotypes (different genetic background).</li>
   </ul>
 </section>
@@ -334,7 +363,7 @@ em.gene{font-style:italic}
       <tr><td class="mono">C7</td><td>Sleep-length memory</td><td class="mono">20k, 20m</td></tr>
       <tr><td class="mono">C8</td><td>Wake-hazard rise in <em class="gene">per<sup>0</sup></em> DD</td><td class="mono">20r, 20r-A/B, 20u</td></tr>
       <tr><td class="mono">C9, C9*</td><td>Beneath the loop</td><td class="mono">20n, 20o, 20p, 20q, 20v + amendment F</td></tr>
-      <tr><td class="mono">C11</td><td>Deprivation: no result</td><td class="mono">20t F4, 20x + post hoc P1–P2, PRESPEC 30, post hoc subset</td></tr>
+      <tr><td class="mono">C11</td><td>Deprivation: rebound only after unbroken deprivation; cycle unchanged after it</td><td class="mono">20t F4, 20x + post hoc P1–P2, PRESPEC 30, post hoc subset, PRESPEC 31; post hoc 32–34</td></tr>
       <tr><td class="mono">C12</td><td>dFB / VNC silencing</td><td class="mono">20y, 20z (Part C; Part A withdrawn)</td></tr>
       <tr><td class="mono">C13</td><td>Raw 1-s asymmetry</td><td class="mono">21</td></tr>
     </tbody>

@@ -2785,3 +2785,12 @@ direction for about an hour (entry from active wake, exit to quiet wake), then o
 - ZT0-2 (light): nothing outside the intervals (A 0.21 / -0.41 / 0.09; J 0.06 / -0.12 / 0.02).
 Reading: different branches move in successive bins (first the sleep-exit branch, then the active-wake-exit
 branch); A falls, then rises, and the 4-h average returns to baseline. Compensation is across time, not within a bin.
+
+## 2026-12-15 Documents: controlled deprivation and the anatomy of recovery added (no new results)
+SI (docs_in/update_2026_12_15.py -> docs_in/out/SupplementaryInformation_2026-12-15.docx): new S14 "Controlled sleep
+deprivation and the anatomy of recovery" (design, E1, E2, anatomy over 4 h, hourly and 2-h, physical and
+neurobiological interpretation, limits) with Figs. S18 (fig31), S19 (fig33), S20 (fig34); S8 retitled "without
+parallel controls" and points to S14. Report v34: deprivation note shortened; two new findings (fig31; fig34 + fig33);
+story Support row, Limits and the C11 row updated. Numbers as in the PRESPEC 31-34 entries.
+References cited in S14 that are not yet in the Methods list: Borbely 1982, Daan et al. 1984, Huber et al. 2004,
+Liu et al. 2016, Donlea et al. 2014 and 2018 (cited from memory; to verify).

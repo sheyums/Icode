@@ -90,3 +90,6 @@ ZT20-24 (gate pass); next-morning cycle unchanged; within ZT20-24 (descriptive) 
 Hints (Q->S, wake activity) not confirmed. Code sqw31*.py, fig31.py; results depr31/.
 - Sheyum (2026-12-14): Wiggin et al. 2020 (PNAS, P(Wake)/P(Doze)) has errors: an ad hoc, unjustified 4-state HMM
   and a tautological argument. Do not cite it as support; if cited at all, only critically.
+- 2026-12-15: recovery results (PRESPEC 31-34) are in SI S14 (Figs. S18-S20; current SI master =
+  docs_in/out/SupplementaryInformation_2026-12-15.docx, built by update_2026_12_15.py) and report v34. Methods not yet
+  updated for PRESPEC 31-34; S14's new references not yet in the Methods reference list.
