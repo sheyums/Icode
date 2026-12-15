@@ -95,3 +95,5 @@ Hints (Q->S, wake activity) not confirmed. Code sqw31*.py, fig31.py; results dep
   updated for PRESPEC 31-34; S14's new references not yet in the Methods reference list.
 - 2026-12-15: Methods master = docs_in/out/MaterialsMethods_V8_2026-12-15.docx (PRESPEC 31-34 paragraphs, six new
   references, Wiggin 2020 removed). Software paragraph still says MATLAB only; PRESPEC 22-34 analyses ran in Python.
+- 2026-12-15b: current masters = docs_in/out/SupplementaryInformation_2026-12-15b.docx (S14 with Figs. S18-S21) and
+  MaterialsMethods_V8_2026-12-15b.docx; report v35.

@@ -2816,3 +2816,16 @@ E2 deprived, 29 flies; EPR of the pooled chain (nats/h), PRE / REC / POST; EPR =
 Reading: dissipation swings more than J or A (it is their product): near zero for the first hour, about 6x the
 reference in ZT22-23. Whether recovery costs more dissipation in total is not resolved (+50% time-averaged, interval
 includes 0).
+
+## PRESPEC 34 addendum B (POST HOC, descriptive) — J, A, EPR at three window lengths, one baseline (2026-12-15; addendum committed before running; code sqw34_scales.py, fig35.py, this commit; depr31/s34_scales.json, figures/fig35_scales)
+E2 deprived, 29 flies; baseline = PRE + POST counts pooled. Recovery vs baseline (interval of the difference):
+- 4 h: J 0.29 -> 0.31 [-0.11, 0.14]; A 0.95 -> 1.05 [-0.34, 0.63]; EPR 0.28 -> 0.32 [-0.19, 0.36].
+- 2 h: ZT20-22 J 0.32 -> 0.08 [-0.46, -0.04], A 1.09 -> 0.36 [-1.68, 0.14], EPR 0.35 -> 0.03 [-0.63, -0.01];
+  ZT22-24 J 0.24 -> 0.51 [0.03, 0.47], A 0.81 -> 1.59 [0.01, 1.58], EPR 0.20 -> 0.81 [0.05, 1.34].
+- 1 h: ZT20-21 J 0.36 -> -0.02 [-0.59, -0.17], A 1.28 -> -0.12 [-2.75, -0.09], EPR 0.46 -> 0.00 [-0.89, -0.07];
+  ZT21-22 n.s.; ZT22-23 J 0.18 -> 0.62 [0.14, 0.71], A 0.63 -> 1.71 [0.23, 2.0], EPR 0.11 -> 1.06 [0.20, 2.19];
+  ZT23-24 n.s.
+- Time-averaged EPR over ZT20-24: baseline 0.28 / 0.27 / 0.28 (4-h / 2-h / 1-h windows), recovery 0.32 / 0.42 / 0.44;
+  recovery - baseline at 1 h [-0.09, 0.58].
+Documents: SI S14 paragraph "Dissipation at three window lengths" + Fig. S21 (fig35), physics paragraph amended;
+Methods recovery paragraph +2 sentences (docs_in/update_2026_12_15b.py -> *_2026-12-15b.docx); report v35 (fig35 plate).
