@@ -93,3 +93,5 @@ Hints (Q->S, wake activity) not confirmed. Code sqw31*.py, fig31.py; results dep
 - 2026-12-15: recovery results (PRESPEC 31-34) are in SI S14 (Figs. S18-S20; current SI master =
   docs_in/out/SupplementaryInformation_2026-12-15.docx, built by update_2026_12_15.py) and report v34. Methods not yet
   updated for PRESPEC 31-34; S14's new references not yet in the Methods reference list.
+- 2026-12-15: Methods master = docs_in/out/MaterialsMethods_V8_2026-12-15.docx (PRESPEC 31-34 paragraphs, six new
+  references, Wiggin 2020 removed). Software paragraph still says MATLAB only; PRESPEC 22-34 analyses ran in Python.

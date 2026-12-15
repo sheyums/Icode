@@ -2794,3 +2794,11 @@ parallel controls" and points to S14. Report v34: deprivation note shortened; tw
 story Support row, Limits and the C11 row updated. Numbers as in the PRESPEC 31-34 entries.
 References cited in S14 that are not yet in the Methods list: Borbely 1982, Daan et al. 1984, Huber et al. 2004,
 Liu et al. 2016, Donlea et al. 2014 and 2018 (cited from memory; to verify).
+
+## 2026-12-15 Methods: controlled deprivation and recovery analysis added (no new results)
+docs_in/update_methods_2026_12_15.py -> docs_in/out/MaterialsMethods_V8_2026-12-15.docx. Four paragraphs in the
+deprivation section: design, timing and records, contrasts (PRESPEC 31 + Amendments A, B), recovery analysis
+(post hoc; branching ratios, the affinity identity, depths, PRE/POST references, windows). References added: Borbely
+1982, Daan et al. 1984, Donlea et al. 2014, 2018, Huber et al. 2004, Liu et al. 2016 (from memory; to verify).
+Wiggin et al. 2020 removed: its clause in the HMM motivation ("processes visible only in transition probabilities")
+and its reference (Sheyum's critique, 2026-12-14). 84 equation zones, no empty table cells.
