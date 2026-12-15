@@ -22,3 +22,9 @@ the chain's stationary EPR (Schnakenberg sum over the three edges, nats/h), with
 single-cycle network), and the time average of the hourly EPR over ZT20-24 against the EPR of the 4-h pooled chain
 (the two differ when J and A move together in time). Fly bootstrap, 1000 resamples, seed 2029. Descriptive.
 Code sqw34_epr.py.
+
+## Addendum B (2026-12-15, Sheyum's request): one baseline, three window lengths
+Baseline = each deprived fly's PRE and POST minute-transition counts summed (same clock minutes before deprivation and
+on later nights). For ZT20:02-24 at three window lengths (one 4-h window; 2-h bins ZT20-22, 22-24; 1-h bins), pooled
+over flies: J, A and EPR for baseline and recovery, fly-bootstrap 95% intervals (1000, seed 2030), and the time
+average of EPR over the 2-h and 1-h windows against the 4-h value. Descriptive. Code sqw34_scales.py, fig35_scales.
