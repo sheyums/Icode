@@ -123,7 +123,7 @@ amount sets how often it turns, never which way; Shaker-pathway mutants reverse 
   walk panels; Results text act by act; choose the title; re-link Mendeley citations; Jenett 2012 and line
   descriptions; separate raw-beam-position HMM project (ageing, 0.2-s data; brief given earlier).
 
-## 7. Analysis code map (hmm_audit/)
+## 7. Analysis code map (short; full map in CODE_MAP.md) (hmm_audit/)
 sqw_ref.py (core: sleep_bouts, symbols, chain, EPR bound, c_obs); planB_20x.py (baseline-referenced symbols,
 readouts, pair_counts_all); sqw31_timing.py (Stage T -> depr31/timing.json); sqw31.py (per-fly stage `flies`,
 statistics `stats`; Rec class aligns records on the ZT clock, death rule) -> depr31/flies/, s31_depr.json;
