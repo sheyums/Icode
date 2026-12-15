@@ -1,3 +1,5 @@
+> SUPERSEDED by SESSION_HANDOVER.md (2026-12-15). Kept for history.
+
 # Session summary for cClaude, written 2026-12-01 before context compaction
 
 Read this first after compaction. Durable records live in this repo (branch claude/trusting-allen-7nxrsf,
