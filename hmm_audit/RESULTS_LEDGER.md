@@ -2773,3 +2773,15 @@ wake, i.e. both legs take the backward route, and the cycle stalls. ZT22-23: J +
 E1 (ZT0-4, no debt): no recovery-specific change in any beta, A or J.
 Reading (post hoc, descriptive; hypotheses for a pre-registered repeat): under high sleep pressure the cycle loses its
 direction for about an hour (entry from active wake, exit to quiet wake), then over-runs forward and returns.
+
+## PRESPEC 34 (POST HOC, descriptive) — branches of A and state depths in 2-h bins, E2 deprived (2026-12-15; PRESPEC 398afd2 committed before running; code sqw34.py, fig34.py, this commit; depr31/s34_bins.json, figures/fig34_branches)
+29 deprived flies; bins ZT20:02-22, ZT22-24 (dark), ZT0-2 (light, after lights-on). Values: before / recovery / later.
+- ZT20-22: logit beta_S +0.89 / -0.28 / +0.53 (REC-POST -0.81 [-1.34, -0.30]); logit beta_Q -0.96 / -0.40 / -0.69
+  (REC-POST +0.29 [-0.25, 0.82]; REC-PRE +0.56 [0.07, 1.0]); -logit beta_W flat. A 1.10 / 0.36 / 1.07 (REC-POST
+  [-1.75, 0.31]); J 0.34 / 0.08 / 0.29. E_W - E_Q -0.56 / -0.21 / -0.48 (active wake shallower; excludes 0 against
+  both); E_S - E_Q -1.99 / -2.23 / -2.08 (n.s.).
+- ZT22-24: -logit beta_W 1.87 / 2.21 / 1.49 (REC-POST +0.72 [0.19, 1.36]); logit beta_S partly recovered; A 0.82 /
+  1.59 / 0.83 (REC-POST [-0.01, 1.61]); J 0.23 / 0.51 / 0.27. Depths within the reference range (post differs from pre).
+- ZT0-2 (light): nothing outside the intervals (A 0.21 / -0.41 / 0.09; J 0.06 / -0.12 / 0.02).
+Reading: different branches move in successive bins (first the sleep-exit branch, then the active-wake-exit
+branch); A falls, then rises, and the 4-h average returns to baseline. Compensation is across time, not within a bin.
